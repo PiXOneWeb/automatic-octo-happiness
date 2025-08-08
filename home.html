@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>دیوار املاک بوشهر</title>
+<style>
+  body {
+    font-family: "Vazir", sans-serif, Tahoma;
+    direction: rtl;
+    background: #f2f2f2;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+  header {
+    background: #ff5b00;
+    padding: 16px;
+    color: white;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+  }
+  .top-bar {
+    padding: 10px 12px;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1;
+  }
+  .search-box input {
+    width: 90%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1.1em;
+    outline-offset: 2px;
+    outline-color: #ff5b00;
+    transition: outline-color 0.3s ease;
+  }
+  .search-box input:focus {
+    outline-color: #e04800;
+  }
+  button#showFormBtn {
+    background: #ff5b00;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1em;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+  }
+  button#showFormBtn:hover {
+    background: #e04800;
+  }
+  .ad-list {
+    padding: 12px 10px 70px;
+    min-height: 200px;
+  }
+  .ad {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    transition: transform 0.22s ease;
+    cursor: pointer;
+  }
+  .ad:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  }
+  .ad img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+  }
+  .ad-info {
+    padding: 12px 14px;
+    flex: 1;
+  }
+  .ad-title {
+    font-weight: 700;
+    font-size: 1.15em;
+    margin-bottom: 6px;
+    color: #222;
+  }
+  .ad-meta {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 6px;
+  }
+  .ad-desc {
+    font-size: 0.85em;
+    color: #555;
+    margin-bottom: 8px;
+    line-height: 1.3em;
+  }
+  .ad-price {
+    color: #ff5b00;
+    font-weight: 700;
+    font-size: 1em;
+  }
+  .no-results {
+    text-align: center;
+    color: #999;
+    font-size: 1.1em;
+    padding: 40px 20px;
+  }
+  .warning {
+    background: #ffe6e6;
+    color: #b80000;
+    padding: 14px 10px;
+    font-size: 0.95em;
+    text-align: center;
+    line-height: 1.5;
+    border-top: 3px solid #ff5b00;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    box-shadow: 0 -2px 10px rgba(255, 91, 0, 0.25);
+    z-index: 20;
+  }
+  form#adForm {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    padding: 16px 20px;
+    margin: 12px 10px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  form#adForm label {
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+  }
+  form#adForm input[type="text"],
+  form#adForm input[type="tel"],
+  form#adForm input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+  }
+  form#adForm input[type="checkbox"] {
+    transform: scale(1.2);
+    margin-left: 8px;
+    cursor: pointer;
+  }
+  .checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #444;
+  }
+  form#adForm button {
+    background: #ff5b00;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1.1em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  form#adForm button:hover {
+    background: #e04800;
+  }
+  @media (max-width: 420px) {
+    .ad {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .ad img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px 14px 0 0;
+      margin-bottom: 8px;
+    }
+    .ad-info {
+      padding: 10px 12px 16px;
+    }
+    .top-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    button#showFormBtn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>بوشهر آگهی</header>
+
+<div class="top-bar">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="جستجو در آگهی‌ها..." autocomplete="off" />
+  </div>
+  <button id="showFormBtn">ثبت آگهی</button>
+</div>
+
+<form id="adForm">
+  <label for="title">عنوان آگهی (زمین یا خانه):</label>
+  <input type="text" id="title" placeholder="مثال: زمین مسکونی 300 متری" required />
+
+  <label for="price">قیمت (مثلاً 3 میلیارد):</label>
+  <input type="text" id="price" placeholder="مثال: ۳ میلیارد" required />
+
+  <label for="phone">شماره تماس:</label>
+  <input type="tel" id="phone" placeholder="مثال: 09121234567" pattern="[0-9]{11}" required />
+
+  <div class="checkbox-container">
+    <input type="checkbox" id="isRealEstate" />
+    <label for="isRealEstate">املاک هستم</label>
+  </div>
+
+  <label for="image">انتخاب عکس:</label>
+  <input type="file" id="image" accept="image/*" />
+
+  <button type="submit">ارسال آگهی</button>
+</form>
+
+<div class="ad-list" id="adList"></div>
+
+<div class="warning">
+  ⚠ این برنامه فقط برای معاملات زمین و خانه درست شده.<br />
+  لطفاً آگهی دیگری غیر از زمین و خانه نگذارید.<br />
+  در غیر این صورت مجبور می‌شویم حساب شما را مسدود کنیم.
+</div>
+
+<script>
+  // اگر بار اول صفحه باز می‌شود، آگهی‌ها پاک شود
+  if (!localStorage.getItem("adsCleared")) {
+    localStorage.removeItem("ads");
+    localStorage.setItem("adsCleared", "true");
+  }
+
+  const adList = document.getElementById("adList");
+  const search = document.getElementById("search");
+  const showFormBtn = document.getElementById("showFormBtn");
+  const adForm = document.getElementById("adForm");
+
+  // بارگذاری آگهی‌ها از localStorage
+  let ads = JSON.parse(localStorage.getItem("ads")) || [];
+
+  function saveAds() {
+    localStorage.setItem("ads", JSON.stringify(ads));
+  }
+
+  // نمایش آگهی‌ها
+  function renderAds(list) {
+    adList.innerHTML = "";
+    if (list.length === 0) {
+      adList.innerHTML = `<div class="no-results">⚠ هیچ آگهی‌ای یافت نشد.</div>`;
+      return;
+    }
+    list.forEach((ad) => {
+      adList.innerHTML += `
+        <div class="ad">
+          <img src="${ad.image}" alt="${ad.title}" />
+          <div class="ad-info">
+            <div class="ad-title">${ad.title}</div>
+            <div class="ad-meta">${ad.city || "بوشهر"}</div>
+            <div class="ad-desc">${ad.description || ""}</div>
+            <div class="ad-price">${ad.price}</div>
+            <div>شماره تماس: ${ad.phone || "نامشخص"}</div>
+            <div>املاک: ${ad.isRealEstate ? "بله" : "خیر"}</div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // فیلتر آگهی‌ها با جستجو
+  search.addEventListener("input", () => {
+    const query = search.value.trim().toLowerCase();
+    if(query === ""){
+      renderAds(ads);
+      return;
+    }
+    const filteredAds = ads.filter(ad => {
+      return (
+        ad.title.toLowerCase().includes(query) ||
+        (ad.description && ad.description.toLowerCase().includes(query)) ||
+        (ad.city && ad.city.toLowerCase().includes(query))
+      );
+    });
+    renderAds(filteredAds);
+  });
+
+  // نمایش اولیه آگهی‌ها
+  renderAds(ads);
+
+  // نمایش و مخفی کردن فرم ثبت آگهی
+  showFormBtn.addEventListener("click", () => {
+    if(adForm.style.display === "flex"){
+      adForm.style.display = "none";
+      showFormBtn.textContent = "ثبت آگهی";
+    } else {
+      adForm.style.display = "flex";
+      showFormBtn.textContent = "بستن فرم";
+    }
+  });
+
+  // افزودن آگهی جدید
+  adForm.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const title = document.getElementById("title").value.trim();
+    const price = document.getElementById("price").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const isRealEstate = document.getElementById("isRealEstate").checked;
+    const imageInput = document.getElementById("image");
+
+    if (!title || !price || !phone) {
+      alert("لطفا تمام فیلدهای اجباری را پر کنید.");
+      return;
+    }
+
+    let imageURL = "https://via.placeholder.com/150"; // عکس پیش‌فرض
+
+    function addAd(imageData) {
+      ads.unshift({
+        title,
+        city: "بوشهر",
+        description: "",
+        price,
+        image: imageData,
+        phone,
+        isRealEstate
+      });
+      saveAds();
+      renderAds(ads);
+      adForm.reset();
+      adForm.style.display = "none";
+      showFormBtn.textContent = "ثبت آگهی";
+    }
+
+    if (imageInput.files && imageInput.files[0]) {
+      const file = imageInput.files[0];
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        addAd(event.target.result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      addAd(imageURL);
+    }
+  });
+</script>
+
+</body>
+</html>
